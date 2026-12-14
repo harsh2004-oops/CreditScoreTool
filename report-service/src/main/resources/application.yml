@@ -1,0 +1,28 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: report-service
+  datasource:
+    url: "jdbc:mysql://${DB_HOST:localhost}:3306/creditscore?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+logging:
+  config: ${LOGGING_CONFIG:classpath:log4j2-spring.xml}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-in-production-0123456789}
+  services:
+    scoring-url: ${SCORING_SERVICE_URL:http://localhost:8082}
+  security:
+    public-paths: /actuator/health
